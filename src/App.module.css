@@ -1,0 +1,11 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.headline {
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 800;
+  text-align: center;
+}

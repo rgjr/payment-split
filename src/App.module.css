@@ -1,3 +1,11 @@
+.corner {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 20px 0;
+}
+
 .page {
   max-width: 1200px;
   margin: 0 auto;

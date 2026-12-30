@@ -3,6 +3,7 @@
 
   --bg: light-dark(#f0f0f0, #1c1c1c);
   --ink: light-dark(#1c1c1c, #ffffff);
+  --soft: light-dark(#4a4a4a, #c4c4c4);
   --line: light-dark(#b8b8b8, #5a5a5a);
 }
 

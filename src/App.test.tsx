@@ -15,3 +15,17 @@ test('asks who got the money as the main heading', () => {
     })
   ).toBeInTheDocument();
 });
+
+test('shows who gets each part of a $40 order', () => {
+  render(<App />);
+
+  const rows = screen.getAllByRole('listitem').map((row) => row.textContent);
+
+  expect(rows).toEqual([
+    'Restaurant gets the rest $23.37',
+    'Driver flat delivery pay $6.00',
+    'Delivery app 20% of the food $6.21',
+    'Sales tax 8%, included $2.96',
+    'Card fee 2.9% + 30¢ $1.46'
+  ]);
+});

@@ -1,9 +1,21 @@
 import { useState } from 'react';
+import { format } from './money/format';
+import { balance } from './money/ledger';
+import { placeOrder } from './money/order';
 import styles from './App.module.css';
 import { ThemeButton } from './components/ThemeButton';
 
+const parts = [
+  { account: 'restaurant', name: 'Restaurant', reason: 'gets the rest' },
+  { account: 'driver', name: 'Driver', reason: 'flat delivery pay' },
+  { account: 'app', name: 'Delivery app', reason: '20% of the food' },
+  { account: 'tax', name: 'Sales tax', reason: '8%, included' },
+  { account: 'cardFee', name: 'Card fee', reason: '2.9% + 30¢' }
+];
+
 export const App = () => {
   const [total] = useState(4000);
+  const ledger = placeOrder(total);
 
   return (
     <>
@@ -18,6 +30,14 @@ export const App = () => {
           Delivery apps split every payment to the exact cent, then undo it when
           something goes wrong. This is the code that does it.
         </p>
+        <ul>
+          {parts.map((part) => (
+            <li key={part.account}>
+              <strong>{part.name}</strong> {part.reason}{' '}
+              {format(balance(ledger, part.account))}
+            </li>
+          ))}
+        </ul>
       </main>
     </>
   );

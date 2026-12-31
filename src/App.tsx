@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { format } from './money/format';
 import { balance } from './money/ledger';
 import { placeOrder } from './money/order';
+import { refund } from './money/refund';
 import styles from './App.module.css';
 import { ThemeButton } from './components/ThemeButton';
+import type { Entry } from './money/ledger';
 
 const parts = [
   { account: 'restaurant', name: 'Restaurant', reason: 'gets the rest' },
@@ -15,7 +17,25 @@ const parts = [
 
 export const App = () => {
   const [total, setTotal] = useState(4000);
-  const ledger = placeOrder(total);
+  const [refunds] = useState(() => new Map<string, Entry[]>());
+  const [refunded, setRefunded] = useState<Entry[]>();
+  const [taps, setTaps] = useState(0);
+
+  const order = placeOrder(total);
+  const ledger = refunded ?? order;
+
+  const cancel = () => {
+    setRefunded(refund(refunds, 'order-1', order));
+    setTaps(taps + 1);
+  };
+
+  let message = `Adds up to exactly ${format(total)}.`;
+
+  if (taps === 1) {
+    message = `You got all ${format(total)} back. The card fee isn't returned, so the app loses ${format(balance(ledger, 'cardFee'))}.`;
+  } else if (taps > 1) {
+    message = `You tapped cancel ${taps} times and still got one refund of ${format(total)}.`;
+  }
 
   return (
     <>
@@ -35,7 +55,7 @@ export const App = () => {
             <span
               key={part.account}
               className={styles[part.account]}
-              style={{ flexGrow: balance(ledger, part.account) }}
+              style={{ flexGrow: balance(order, part.account) }}
             />
           ))}
         </div>
@@ -54,7 +74,7 @@ export const App = () => {
           ))}
         </ul>
         <p className={styles.message} role="status">
-          Adds up to exactly {format(total)}.
+          {message}
         </p>
         <div className={styles.total}>
           <label htmlFor="total">Order total</label>
@@ -69,6 +89,9 @@ export const App = () => {
           value={total / 100}
           onChange={(event) => setTotal(Number(event.target.value) * 100)}
         />
+        <button type="button" onClick={cancel}>
+          {taps === 0 ? 'Cancel the order' : 'Tap cancel again'}
+        </button>
       </main>
     </>
   );

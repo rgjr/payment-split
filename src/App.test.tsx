@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { App } from './App';
 
@@ -28,4 +28,15 @@ test('shows who gets each part of a $40 order', () => {
     'Sales tax 8%, included $2.96',
     'Card fee 2.9% + 30¢ $1.46'
   ]);
+});
+
+test('moving the slider changes the price and the split', () => {
+  render(<App />);
+
+  fireEvent.change(screen.getByRole('slider', { name: 'Order total' }), {
+    target: { value: '37' }
+  });
+
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('$37');
+  expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('$21.24');
 });

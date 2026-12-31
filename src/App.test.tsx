@@ -82,6 +82,9 @@ test('ordering again starts over at the same price', () => {
   );
 
   expect(screen.queryByRole('button', { name: 'Order again' })).toBeNull();
+  expect(
+    screen.getByRole('button', { name: 'Cancel the order' })
+  ).toHaveFocus();
 });
 
 test('shows who gave their part back after cancelling', () => {

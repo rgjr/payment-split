@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { format } from './money/format';
 import { balance } from './money/ledger';
 import { placeOrder } from './money/order';
@@ -46,6 +46,7 @@ export const App = () => {
   const [refunded, setRefunded] = useState<Entry[]>();
   const [taps, setTaps] = useState(0);
   const [orderId, setOrderId] = useState(1);
+  const cancelButton = useRef<HTMLButtonElement>(null);
 
   const order = placeOrder(total);
   const ledger = refunded ?? order;
@@ -60,6 +61,11 @@ export const App = () => {
     setOrderId(orderId + 1);
     setRefunded(undefined);
     setTaps(0);
+  };
+
+  const orderAgain = () => {
+    startOrder(total);
+    cancelButton.current?.focus();
   };
 
   let message = `Adds up to exactly ${format(total)}.`;
@@ -131,14 +137,19 @@ export const App = () => {
               value={total / 100}
               onChange={(event) => startOrder(Number(event.target.value) * 100)}
             />
-            <button type="button" className={styles.cancel} onClick={cancel}>
+            <button
+              type="button"
+              className={styles.cancel}
+              onClick={cancel}
+              ref={cancelButton}
+            >
               {taps === 0 ? 'Cancel the order' : 'Tap cancel again'}
             </button>
             {taps > 0 && (
               <button
                 type="button"
                 className={styles.again}
-                onClick={() => startOrder(total)}
+                onClick={orderAgain}
               >
                 Order again
               </button>

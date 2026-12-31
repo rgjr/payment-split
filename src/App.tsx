@@ -127,11 +127,15 @@ export const App = () => {
           value={total / 100}
           onChange={(event) => startOrder(Number(event.target.value) * 100)}
         />
-        <button type="button" onClick={cancel}>
+        <button type="button" className={styles.cancel} onClick={cancel}>
           {taps === 0 ? 'Cancel the order' : 'Tap cancel again'}
         </button>
         {taps > 0 && (
-          <button type="button" onClick={() => startOrder(total)}>
+          <button
+            type="button"
+            className={styles.again}
+            onClick={() => startOrder(total)}
+          >
             Order again
           </button>
         )}

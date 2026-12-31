@@ -53,8 +53,12 @@ export const App = () => {
             </li>
           ))}
         </ul>
-        <label htmlFor="total">Order total</label>
+        <div className={styles.total}>
+          <label htmlFor="total">Order total</label>
+          <strong>${total / 100}</strong>
+        </div>
         <input
+          className={styles.slider}
           id="total"
           type="range"
           min={15}

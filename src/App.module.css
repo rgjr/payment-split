@@ -25,11 +25,23 @@
   text-align: center;
 }
 
+.halves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 82px;
+  margin-top: 32px;
+}
+
+@media (width < 940px) {
+  .halves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .bar {
   display: flex;
   gap: 4px;
   height: 46px;
-  margin-top: 32px;
 }
 
 .bar span {

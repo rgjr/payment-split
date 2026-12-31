@@ -83,62 +83,68 @@ export const App = () => {
           Delivery apps split every payment to the exact cent, then undo it when
           something goes wrong. This is the code that does it.
         </p>
-        <div
-          className={`${styles.bar} ${taps > 0 ? styles.cancelled : ''}`}
-          aria-hidden="true"
-        >
-          {parts.map((part) => (
-            <span
-              key={part.account}
-              className={styles[part.account]}
-              style={{ flexGrow: balance(order, part.account) }}
+        <div className={styles.halves}>
+          <section>
+            <div
+              className={`${styles.bar} ${taps > 0 ? styles.cancelled : ''}`}
+              aria-hidden="true"
+            >
+              {parts.map((part) => (
+                <span
+                  key={part.account}
+                  className={styles[part.account]}
+                  style={{ flexGrow: balance(order, part.account) }}
+                />
+              ))}
+            </div>
+            <ul className={styles.rows}>
+              {parts.map((part) => (
+                <li key={part.account} className={styles.row}>
+                  <span
+                    className={`${styles.swatch} ${styles[part.account]}`}
+                  />
+                  <span>
+                    <strong>{part.name}</strong>{' '}
+                    <span className={styles.reason}>
+                      {taps > 0 ? part.after : part.reason}
+                    </span>
+                  </span>{' '}
+                  <span className={styles.amount}>
+                    {format(balance(ledger, part.account))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.message} role="status">
+              {message}
+            </p>
+            <div className={styles.total}>
+              <label htmlFor="total">Order total</label>
+              <strong>${total / 100}</strong>
+            </div>
+            <input
+              className={styles.slider}
+              id="total"
+              type="range"
+              min={15}
+              max={100}
+              value={total / 100}
+              onChange={(event) => startOrder(Number(event.target.value) * 100)}
             />
-          ))}
+            <button type="button" className={styles.cancel} onClick={cancel}>
+              {taps === 0 ? 'Cancel the order' : 'Tap cancel again'}
+            </button>
+            {taps > 0 && (
+              <button
+                type="button"
+                className={styles.again}
+                onClick={() => startOrder(total)}
+              >
+                Order again
+              </button>
+            )}
+          </section>
         </div>
-        <ul className={styles.rows}>
-          {parts.map((part) => (
-            <li key={part.account} className={styles.row}>
-              <span className={`${styles.swatch} ${styles[part.account]}`} />
-              <span>
-                <strong>{part.name}</strong>{' '}
-                <span className={styles.reason}>
-                  {taps > 0 ? part.after : part.reason}
-                </span>
-              </span>{' '}
-              <span className={styles.amount}>
-                {format(balance(ledger, part.account))}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className={styles.message} role="status">
-          {message}
-        </p>
-        <div className={styles.total}>
-          <label htmlFor="total">Order total</label>
-          <strong>${total / 100}</strong>
-        </div>
-        <input
-          className={styles.slider}
-          id="total"
-          type="range"
-          min={15}
-          max={100}
-          value={total / 100}
-          onChange={(event) => startOrder(Number(event.target.value) * 100)}
-        />
-        <button type="button" className={styles.cancel} onClick={cancel}>
-          {taps === 0 ? 'Cancel the order' : 'Tap cancel again'}
-        </button>
-        {taps > 0 && (
-          <button
-            type="button"
-            className={styles.again}
-            onClick={() => startOrder(total)}
-          >
-            Order again
-          </button>
-        )}
       </main>
     </>
   );

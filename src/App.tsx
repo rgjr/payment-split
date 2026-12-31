@@ -83,7 +83,10 @@ export const App = () => {
           Delivery apps split every payment to the exact cent, then undo it when
           something goes wrong. This is the code that does it.
         </p>
-        <div className={styles.bar} aria-hidden="true">
+        <div
+          className={`${styles.bar} ${taps > 0 ? styles.cancelled : ''}`}
+          aria-hidden="true"
+        >
           {parts.map((part) => (
             <span
               key={part.account}

@@ -83,3 +83,19 @@ test('ordering again starts over at the same price', () => {
 
   expect(screen.queryByRole('button', { name: 'Order again' })).toBeNull();
 });
+
+test('shows who gave their part back after cancelling', () => {
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel the order' }));
+
+  const rows = screen.getAllByRole('listitem').map((row) => row.textContent);
+
+  expect(rows).toEqual([
+    'Restaurant gave it back $0.00',
+    'Driver gave it back $0.00',
+    'Delivery app covers the card fee -$1.46',
+    'Sales tax gave it back $0.00',
+    'Card fee is not returned $1.46'
+  ]);
+});

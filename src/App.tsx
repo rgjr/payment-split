@@ -8,11 +8,36 @@ import { ThemeButton } from './components/ThemeButton';
 import type { Entry } from './money/ledger';
 
 const parts = [
-  { account: 'restaurant', name: 'Restaurant', reason: 'gets the rest' },
-  { account: 'driver', name: 'Driver', reason: 'flat delivery pay' },
-  { account: 'app', name: 'Delivery app', reason: '20% of the food' },
-  { account: 'tax', name: 'Sales tax', reason: '8%, included' },
-  { account: 'cardFee', name: 'Card fee', reason: '2.9% + 30¢' }
+  {
+    account: 'restaurant',
+    name: 'Restaurant',
+    reason: 'gets the rest',
+    after: 'gave it back'
+  },
+  {
+    account: 'driver',
+    name: 'Driver',
+    reason: 'flat delivery pay',
+    after: 'gave it back'
+  },
+  {
+    account: 'app',
+    name: 'Delivery app',
+    reason: '20% of the food',
+    after: 'covers the card fee'
+  },
+  {
+    account: 'tax',
+    name: 'Sales tax',
+    reason: '8%, included',
+    after: 'gave it back'
+  },
+  {
+    account: 'cardFee',
+    name: 'Card fee',
+    reason: '2.9% + 30¢',
+    after: 'is not returned'
+  }
 ];
 
 export const App = () => {
@@ -73,7 +98,9 @@ export const App = () => {
               <span className={`${styles.swatch} ${styles[part.account]}`} />
               <span>
                 <strong>{part.name}</strong>{' '}
-                <span className={styles.reason}>{part.reason}</span>
+                <span className={styles.reason}>
+                  {taps > 0 ? part.after : part.reason}
+                </span>
               </span>{' '}
               <span className={styles.amount}>
                 {format(balance(ledger, part.account))}

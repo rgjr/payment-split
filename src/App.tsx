@@ -30,6 +30,15 @@ export const App = () => {
           Delivery apps split every payment to the exact cent, then undo it when
           something goes wrong. This is the code that does it.
         </p>
+        <div className={styles.bar} aria-hidden="true">
+          {parts.map((part) => (
+            <span
+              key={part.account}
+              className={styles[part.account]}
+              style={{ flexGrow: balance(ledger, part.account) }}
+            />
+          ))}
+        </div>
         <ul className={styles.rows}>
           {parts.map((part) => (
             <li key={part.account} className={styles.row}>

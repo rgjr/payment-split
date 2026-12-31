@@ -99,3 +99,9 @@
   margin: 16px 0 0;
   accent-color: var(--app);
 }
+
+.message {
+  min-height: 60px;
+  margin: 16px 0 0;
+  font-weight: 700;
+}

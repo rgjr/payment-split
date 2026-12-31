@@ -53,6 +53,9 @@ export const App = () => {
             </li>
           ))}
         </ul>
+        <p className={styles.message} role="status">
+          Adds up to exactly {format(total)}.
+        </p>
         <div className={styles.total}>
           <label htmlFor="total">Order total</label>
           <strong>${total / 100}</strong>

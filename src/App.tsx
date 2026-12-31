@@ -100,6 +100,11 @@ export const App = () => {
         <button type="button" onClick={cancel}>
           {taps === 0 ? 'Cancel the order' : 'Tap cancel again'}
         </button>
+        {taps > 0 && (
+          <button type="button" onClick={() => startOrder(total)}>
+            Order again
+          </button>
+        )}
       </main>
     </>
   );

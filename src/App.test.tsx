@@ -71,3 +71,15 @@ test('moving the slider after cancelling starts a new order', () => {
     'You got all $60.00 back.'
   );
 });
+
+test('ordering again starts over at the same price', () => {
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel the order' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Order again' }));
+  expect(screen.getByRole('status')).toHaveTextContent(
+    'Adds up to exactly $40.00.'
+  );
+
+  expect(screen.queryByRole('button', { name: 'Order again' })).toBeNull();
+});

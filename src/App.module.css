@@ -16,6 +16,7 @@
   font-size: clamp(30px, 3.4vw, 42px);
   font-weight: 800;
   text-align: center;
+  line-height: 1.15;
 }
 
 .intro {
@@ -83,6 +84,7 @@
   height: 20px;
   border-radius: 4px;
   background: currentColor;
+  flex-shrink: 0;
 }
 
 .restaurant {
@@ -121,6 +123,12 @@
   min-height: 60px;
   margin: 16px 0 0;
   font-weight: 700;
+}
+
+@media (width < 375px) {
+  .message {
+    min-height: 90px;
+  }
 }
 
 .cancel {

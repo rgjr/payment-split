@@ -30,11 +30,16 @@ export const App = () => {
           Delivery apps split every payment to the exact cent, then undo it when
           something goes wrong. This is the code that does it.
         </p>
-        <ul>
+        <ul className={styles.rows}>
           {parts.map((part) => (
-            <li key={part.account}>
-              <strong>{part.name}</strong> {part.reason}{' '}
-              {format(balance(ledger, part.account))}
+            <li key={part.account} className={styles.row}>
+              <span>
+                <strong>{part.name}</strong>{' '}
+                <span className={styles.reason}>{part.reason}</span>
+              </span>{' '}
+              <span className={styles.amount}>
+                {format(balance(ledger, part.account))}
+              </span>
             </li>
           ))}
         </ul>

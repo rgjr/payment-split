@@ -33,6 +33,7 @@ export const App = () => {
         <ul className={styles.rows}>
           {parts.map((part) => (
             <li key={part.account} className={styles.row}>
+              <span className={`${styles.swatch} ${styles[part.account]}`} />
               <span>
                 <strong>{part.name}</strong>{' '}
                 <span className={styles.reason}>{part.reason}</span>

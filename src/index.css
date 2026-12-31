@@ -6,6 +6,10 @@
   --soft: light-dark(#4a4a4a, #c4c4c4);
   --line: light-dark(#b8b8b8, #5a5a5a);
   --rule: light-dark(#d0d0d0, #4a4a4a);
+  --driver: light-dark(#5a5a5a, #b5b5b5);
+  --app: #fb3376;
+  --tax: light-dark(#868686, #868686);
+  --card-fee: light-dark(#b0b0b0, #5e5e5e);
 }
 
 body {

@@ -40,3 +40,17 @@ test('moving the slider changes the price and the split', () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('$37');
   expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('$21.24');
 });
+
+test('cancelling twice still gives one refund', () => {
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel the order' }));
+  expect(screen.getByRole('status')).toHaveTextContent(
+    "You got all $40.00 back. The card fee isn't returned, so the app loses $1.46."
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Tap cancel again' }));
+  expect(screen.getByRole('status')).toHaveTextContent(
+    'You tapped cancel 2 times and still got one refund of $40.00.'
+  );
+});

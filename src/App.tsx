@@ -20,13 +20,21 @@ export const App = () => {
   const [refunds] = useState(() => new Map<string, Entry[]>());
   const [refunded, setRefunded] = useState<Entry[]>();
   const [taps, setTaps] = useState(0);
+  const [orderId, setOrderId] = useState(1);
 
   const order = placeOrder(total);
   const ledger = refunded ?? order;
 
   const cancel = () => {
-    setRefunded(refund(refunds, 'order-1', order));
+    setRefunded(refund(refunds, `order-${orderId}`, order));
     setTaps(taps + 1);
+  };
+
+  const startOrder = (newTotal: number) => {
+    setTotal(newTotal);
+    setOrderId(orderId + 1);
+    setRefunded(undefined);
+    setTaps(0);
   };
 
   let message = `Adds up to exactly ${format(total)}.`;
@@ -87,7 +95,7 @@ export const App = () => {
           min={15}
           max={100}
           value={total / 100}
-          onChange={(event) => setTotal(Number(event.target.value) * 100)}
+          onChange={(event) => startOrder(Number(event.target.value) * 100)}
         />
         <button type="button" onClick={cancel}>
           {taps === 0 ? 'Cancel the order' : 'Tap cancel again'}

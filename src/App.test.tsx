@@ -54,3 +54,20 @@ test('cancelling twice still gives one refund', () => {
     'You tapped cancel 2 times and still got one refund of $40.00.'
   );
 });
+
+test('moving the slider after cancelling starts a new order', () => {
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel the order' }));
+  fireEvent.change(screen.getByRole('slider', { name: 'Order total' }), {
+    target: { value: '60' }
+  });
+  expect(screen.getByRole('status')).toHaveTextContent(
+    'Adds up to exactly $60.00.'
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel the order' }));
+  expect(screen.getByRole('status')).toHaveTextContent(
+    'You got all $60.00 back.'
+  );
+});

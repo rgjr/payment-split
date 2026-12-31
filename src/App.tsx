@@ -14,7 +14,7 @@ const parts = [
 ];
 
 export const App = () => {
-  const [total] = useState(4000);
+  const [total, setTotal] = useState(4000);
   const ledger = placeOrder(total);
 
   return (
@@ -53,6 +53,15 @@ export const App = () => {
             </li>
           ))}
         </ul>
+        <label htmlFor="total">Order total</label>
+        <input
+          id="total"
+          type="range"
+          min={15}
+          max={100}
+          value={total / 100}
+          onChange={(event) => setTotal(Number(event.target.value) * 100)}
+        />
       </main>
     </>
   );

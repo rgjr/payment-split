@@ -25,5 +25,10 @@ for (const theme of ['dark', 'light']) {
     const { violations } = await new AxeBuilder({ page }).analyze();
 
     expect(violations).toEqual([]);
+
+    await page.getByRole('button', { name: 'Cancel the order' }).click();
+    const cancelled = await new AxeBuilder({ page }).analyze();
+
+    expect(cancelled.violations).toEqual([]);
   });
 }

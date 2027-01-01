@@ -5,40 +5,8 @@ import { placeOrder } from './money/order';
 import { refund } from './money/refund';
 import styles from './App.module.css';
 import { ThemeButton } from './components/ThemeButton';
+import { PaymentParts } from './components/PaymentParts';
 import type { Entry } from './money/ledger';
-
-const parts = [
-  {
-    account: 'restaurant',
-    name: 'Restaurant',
-    reason: 'gets the rest',
-    after: 'gave it back'
-  },
-  {
-    account: 'driver',
-    name: 'Driver',
-    reason: 'flat delivery pay',
-    after: 'gave it back'
-  },
-  {
-    account: 'app',
-    name: 'Delivery app',
-    reason: '20% of the food',
-    after: 'covers the card fee'
-  },
-  {
-    account: 'tax',
-    name: 'Sales tax',
-    reason: '8%, included',
-    after: 'gave it back'
-  },
-  {
-    account: 'cardFee',
-    name: 'Card fee',
-    reason: '2.9% + 30¢',
-    after: 'is not returned'
-  }
-];
 
 export const App = () => {
   const [total, setTotal] = useState(4000);
@@ -91,36 +59,7 @@ export const App = () => {
         </p>
         <div className={styles.halves}>
           <section>
-            <div
-              className={`${styles.bar} ${taps > 0 ? styles.cancelled : ''}`}
-              aria-hidden="true"
-            >
-              {parts.map((part) => (
-                <span
-                  key={part.account}
-                  className={styles[part.account]}
-                  style={{ flexGrow: balance(order, part.account) }}
-                />
-              ))}
-            </div>
-            <ul className={styles.rows}>
-              {parts.map((part) => (
-                <li key={part.account} className={styles.row}>
-                  <span
-                    className={`${styles.swatch} ${styles[part.account]}`}
-                  />
-                  <span>
-                    <strong>{part.name}</strong>{' '}
-                    <span className={styles.reason}>
-                      {taps > 0 ? part.after : part.reason}
-                    </span>
-                  </span>{' '}
-                  <span className={styles.amount}>
-                    {format(balance(ledger, part.account))}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <PaymentParts order={order} ledger={ledger} cancelled={taps > 0} />
             <p className={styles.message} role="status">
               {message}
             </p>

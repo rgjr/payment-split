@@ -3,10 +3,11 @@ import { format } from './money/format';
 import { balance } from './money/ledger';
 import { placeOrder } from './money/order';
 import { refund } from './money/refund';
-import styles from './App.module.css';
 import { ThemeButton } from './components/ThemeButton';
 import { PaymentParts } from './components/PaymentParts';
+import { TotalSlider } from './components/TotalSlider';
 import type { Entry } from './money/ledger';
+import styles from './App.module.css';
 
 export const App = () => {
   const [total, setTotal] = useState(4000);
@@ -63,19 +64,7 @@ export const App = () => {
             <p className={styles.message} role="status">
               {message}
             </p>
-            <div className={styles.total}>
-              <label htmlFor="total">Order total</label>
-              <strong>${total / 100}</strong>
-            </div>
-            <input
-              className={styles.slider}
-              id="total"
-              type="range"
-              min={15}
-              max={100}
-              value={total / 100}
-              onChange={(event) => startOrder(Number(event.target.value) * 100)}
-            />
+            <TotalSlider total={total} onTotalChange={startOrder} />
             <button
               type="button"
               className={styles.cancel}

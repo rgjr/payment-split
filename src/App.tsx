@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { format } from './money/format';
 import { balance } from './money/ledger';
 import { placeOrder } from './money/order';
@@ -6,6 +6,7 @@ import { refund } from './money/refund';
 import { ThemeButton } from './components/ThemeButton';
 import { PaymentParts } from './components/PaymentParts';
 import { TotalSlider } from './components/TotalSlider';
+import { OrderButtons } from './components/OrderButtons';
 import type { Entry } from './money/ledger';
 import styles from './App.module.css';
 
@@ -15,7 +16,6 @@ export const App = () => {
   const [refunded, setRefunded] = useState<Entry[]>();
   const [taps, setTaps] = useState(0);
   const [orderId, setOrderId] = useState(1);
-  const cancelButton = useRef<HTMLButtonElement>(null);
 
   const order = placeOrder(total);
   const ledger = refunded ?? order;
@@ -30,11 +30,6 @@ export const App = () => {
     setOrderId(orderId + 1);
     setRefunded(undefined);
     setTaps(0);
-  };
-
-  const orderAgain = () => {
-    startOrder(total);
-    cancelButton.current?.focus();
   };
 
   let message = `Adds up to exactly ${format(total)}.`;
@@ -65,23 +60,11 @@ export const App = () => {
               {message}
             </p>
             <TotalSlider total={total} onTotalChange={startOrder} />
-            <button
-              type="button"
-              className={styles.cancel}
-              onClick={cancel}
-              ref={cancelButton}
-            >
-              {taps === 0 ? 'Cancel the order' : 'Tap cancel again'}
-            </button>
-            {taps > 0 && (
-              <button
-                type="button"
-                className={styles.again}
-                onClick={orderAgain}
-              >
-                Order again
-              </button>
-            )}
+            <OrderButtons
+              cancelled={taps > 0}
+              onCancel={cancel}
+              onOrderAgain={() => startOrder(total)}
+            />
           </section>
         </div>
       </main>

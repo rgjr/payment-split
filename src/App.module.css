@@ -50,28 +50,3 @@
     min-height: 90px;
   }
 }
-
-.cancel {
-  width: 100%;
-  margin-top: 32px;
-  padding: 14px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--ink);
-  color: var(--bg);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.again {
-  display: block;
-  margin: 16px auto 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}

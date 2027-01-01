@@ -1,0 +1,11 @@
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+
+.slider {
+  width: 100%;
+  margin: 16px 0 0;
+  accent-color: var(--app);
+}

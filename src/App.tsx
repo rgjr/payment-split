@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { placeOrder } from './money/order';
 import { refund } from './money/refund';
-import { ThemeButton } from './components/ThemeButton';
+import { Header } from './components/Header';
+import { Intro } from './components/Intro';
 import { PaymentParts } from './components/PaymentParts';
 import { TotalSlider } from './components/TotalSlider';
 import { OrderButtons } from './components/OrderButtons';
@@ -33,17 +34,9 @@ export const App = () => {
 
   return (
     <>
-      <header className={styles.corner}>
-        <ThemeButton />
-      </header>
+      <Header />
       <main className={styles.page}>
-        <h1 className={styles.headline}>
-          You paid ${total / 100} for dinner delivery. Who got the money?
-        </h1>
-        <p className={styles.intro}>
-          Delivery apps split every payment to the exact cent, then undo it when
-          something goes wrong. This is the code that does it.
-        </p>
+        <Intro total={total} />
         <div className={styles.halves}>
           <section>
             <PaymentParts order={order} ledger={ledger} cancelled={taps > 0} />

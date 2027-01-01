@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { format } from './money/format';
-import { balance } from './money/ledger';
 import { placeOrder } from './money/order';
 import { refund } from './money/refund';
 import { ThemeButton } from './components/ThemeButton';
 import { PaymentParts } from './components/PaymentParts';
 import { TotalSlider } from './components/TotalSlider';
 import { OrderButtons } from './components/OrderButtons';
+import { OrderMessage } from './components/OrderMessage';
 import type { Entry } from './money/ledger';
 import styles from './App.module.css';
 
@@ -32,14 +31,6 @@ export const App = () => {
     setTaps(0);
   };
 
-  let message = `Adds up to exactly ${format(total)}.`;
-
-  if (taps === 1) {
-    message = `You got all ${format(total)} back. The card fee isn't returned, so the app loses ${format(balance(ledger, 'cardFee'))}.`;
-  } else if (taps > 1) {
-    message = `You tapped cancel ${taps} times and still got one refund of ${format(total)}.`;
-  }
-
   return (
     <>
       <header className={styles.corner}>
@@ -56,9 +47,7 @@ export const App = () => {
         <div className={styles.halves}>
           <section>
             <PaymentParts order={order} ledger={ledger} cancelled={taps > 0} />
-            <p className={styles.message} role="status">
-              {message}
-            </p>
+            <OrderMessage total={total} taps={taps} ledger={ledger} />
             <TotalSlider total={total} onTotalChange={startOrder} />
             <OrderButtons
               cancelled={taps > 0}

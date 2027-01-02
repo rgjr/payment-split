@@ -2,4 +2,23 @@
   margin: 24px 0 0;
   color: var(--soft);
   font-size: 17px;
+  min-height: 3lh;
+}
+
+@media (width < 1010px) {
+  .explanation {
+    min-height: 4lh;
+  }
+}
+
+@media (width < 410px) {
+  .explanation {
+    min-height: 5lh;
+  }
+}
+
+@media (width < 340px) {
+  .explanation {
+    min-height: 6lh;
+  }
 }

@@ -120,3 +120,21 @@ test('opens on "Split every cent" and switches topics', () => {
 
   expect(screen.getByText(/This is called idempotency/)).toBeInTheDocument();
 });
+
+test('shows the code for what you just did', () => {
+  render(<App />);
+  const code = screen.getByRole('region', { name: 'Code' });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel the order' }));
+  expect(code).toHaveTextContent('export const post');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Tap cancel again' }));
+  expect(code).toHaveTextContent('export const refund');
+
+  fireEvent.change(screen.getByRole('slider', { name: 'Order total' }), {
+    target: { value: '50' }
+  });
+  expect(code).toHaveTextContent('export const split');
+
+  expect(code).not.toHaveTextContent('#region');
+});

@@ -6,8 +6,8 @@
 
 .halves {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  gap: 82px;
+  grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1.12fr);
+  gap: 40px;
   margin-top: 32px;
 }
 
@@ -15,4 +15,9 @@
   .halves {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.line {
+  min-height: 2px;
+  background: #8a8a8a;
 }

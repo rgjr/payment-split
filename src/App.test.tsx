@@ -102,3 +102,19 @@ test('shows who gave their part back after cancelling', () => {
     'Card fee is not returned $1.46'
   ]);
 });
+
+test('opens on "Split every cent" and switches topics', () => {
+  render(<App />);
+
+  expect(
+    screen.getByRole('button', { name: 'Split every cent', pressed: true })
+  ).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Refund only once' }));
+  expect(
+    screen.getByRole('button', { name: 'Refund only once', pressed: true })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('button', { name: 'Split every cent', pressed: false })
+  ).toBeInTheDocument();
+});

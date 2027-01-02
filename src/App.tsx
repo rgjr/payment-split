@@ -1,4 +1,4 @@
-import { useOrder } from './useOrder';
+import { useOrder } from './hooks/useOrder';
 import { Header } from './components/Header';
 import { Intro } from './components/Intro';
 import { PaymentParts } from './components/PaymentParts';

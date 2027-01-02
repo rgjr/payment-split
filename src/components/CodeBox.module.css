@@ -7,6 +7,12 @@
   border-radius: 4px;
   background: #1c1c1c;
   color: #ffffff;
-  font-size: 17px;
-  line-height: 1.45;
+  font:
+    400 17px/1.45 'Ubuntu Mono',
+    'Hack Nerd Font',
+    monospace;
+}
+
+.box code {
+  font: inherit;
 }

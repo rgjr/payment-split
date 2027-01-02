@@ -17,7 +17,8 @@
     "@fontsource-variable/red-hat-display": "^6.0.0",
     "@fontsource/ubuntu-mono": "^6.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "shiki": "^4.8.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

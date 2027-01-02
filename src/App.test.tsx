@@ -117,4 +117,6 @@ test('opens on "Split every cent" and switches topics', () => {
   expect(
     screen.getByRole('button', { name: 'Split every cent', pressed: false })
   ).toBeInTheDocument();
+
+  expect(screen.getByText(/This is called idempotency/)).toBeInTheDocument();
 });

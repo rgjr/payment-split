@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { useOrder } from './hooks/useOrder';
+import { useTopic } from './hooks/useTopic';
 import { Header } from './components/Header';
 import { Intro } from './components/Intro';
 import { PaymentParts } from './components/PaymentParts';
@@ -7,12 +7,12 @@ import { TotalSlider } from './components/TotalSlider';
 import { OrderButtons } from './components/OrderButtons';
 import { OrderMessage } from './components/OrderMessage';
 import { TopicPicker } from './components/TopicPicker';
-import type { TopicKey } from './content/topics';
+import { Explanation } from './components/Explanation';
 import styles from './App.module.css';
 
 export const App = () => {
   const { total, order, ledger, taps, cancel, startOrder } = useOrder();
-  const [topic, setTopic] = useState<TopicKey>('split');
+  const { topic, selectedTopic, setTopic } = useTopic();
 
   return (
     <>
@@ -32,6 +32,7 @@ export const App = () => {
           </section>
           <section>
             <TopicPicker selected={topic} onSelect={setTopic} />
+            {selectedTopic && <Explanation topic={selectedTopic} />}
           </section>
         </div>
       </main>

@@ -15,6 +15,16 @@ export const App = () => {
   const { total, order, ledger, taps, cancel, startOrder } = useOrder();
   const { topic, selectedTopic, setTopic } = useTopic();
 
+  const cancelOrder = () => {
+    cancel();
+    setTopic(taps === 0 ? 'ledger' : 'refund');
+  };
+
+  const newOrder = (newTotal: number) => {
+    startOrder(newTotal);
+    setTopic('split');
+  };
+
   return (
     <>
       <Header />
@@ -24,11 +34,11 @@ export const App = () => {
           <section>
             <PaymentParts order={order} ledger={ledger} cancelled={taps > 0} />
             <OrderMessage total={total} taps={taps} ledger={ledger} />
-            <TotalSlider total={total} onTotalChange={startOrder} />
+            <TotalSlider total={total} onTotalChange={newOrder} />
             <OrderButtons
               cancelled={taps > 0}
-              onCancel={cancel}
-              onOrderAgain={() => startOrder(total)}
+              onCancel={cancelOrder}
+              onOrderAgain={() => newOrder(total)}
             />
           </section>
           <section>

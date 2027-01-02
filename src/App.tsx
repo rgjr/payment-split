@@ -41,6 +41,7 @@ export const App = () => {
               onOrderAgain={() => newOrder(total)}
             />
           </section>
+          <div className={styles.line} />
           <section>
             <TopicPicker selected={topic} onSelect={setTopic} />
             {selectedTopic && (

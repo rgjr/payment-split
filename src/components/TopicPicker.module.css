@@ -1,3 +1,10 @@
+.heading {
+  margin: 0 0 14px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
 .picker {
   display: grid;
   grid-template-columns: 1fr 1fr;

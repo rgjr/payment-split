@@ -9,6 +9,7 @@ import { OrderMessage } from './components/OrderMessage';
 import { TopicPicker } from './components/TopicPicker';
 import { Explanation } from './components/Explanation';
 import { CodeBox } from './components/CodeBox';
+import { Footer } from './components/Footer';
 import styles from './App.module.css';
 
 export const App = () => {
@@ -53,6 +54,7 @@ export const App = () => {
           </section>
         </div>
       </main>
+      <Footer />
     </>
   );
 };

@@ -8,6 +8,7 @@ import { OrderButtons } from './components/OrderButtons';
 import { OrderMessage } from './components/OrderMessage';
 import { TopicPicker } from './components/TopicPicker';
 import { Explanation } from './components/Explanation';
+import { CodeBox } from './components/CodeBox';
 import styles from './App.module.css';
 
 export const App = () => {
@@ -32,7 +33,12 @@ export const App = () => {
           </section>
           <section>
             <TopicPicker selected={topic} onSelect={setTopic} />
-            {selectedTopic && <Explanation topic={selectedTopic} />}
+            {selectedTopic && (
+              <>
+                <Explanation topic={selectedTopic} />
+                <CodeBox topic={selectedTopic} />
+              </>
+            )}
           </section>
         </div>
       </main>

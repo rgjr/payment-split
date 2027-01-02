@@ -1,0 +1,12 @@
+.box {
+  min-height: 280px;
+  margin: 24px 0 0;
+  padding: 20px;
+  overflow-x: auto;
+  border: 1px solid #4a4a4a;
+  border-radius: 4px;
+  background: #1c1c1c;
+  color: #ffffff;
+  font-size: 17px;
+  line-height: 1.45;
+}
